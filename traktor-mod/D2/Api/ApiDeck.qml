@@ -112,6 +112,25 @@ Item {
 
     onTriggered: sendDeckLoaded()
   }
+  Timer {
+    // Keep-alive for empty decks: deckLoaded never fires for them, and the
+    // per-property sends fire only on change. A server started after sync
+    // was toggled would otherwise keep its default state indefinitely.
+    interval: 10000
+    repeat: true
+    running: propIsLoaded.value ? false : true
+
+    onTriggered: sendDeckFlags()
+  }
+
+  function sendDeckFlags() {
+      ApiClient.send("updateDeck/" + deckLetter, {
+        isPlaying:    propIsPlaying.value,
+        isSynced:     propIsSynced.value,
+        isKeyLockOn:  propIsKeyLockOn.value,
+        isLooping:    propIsLooping.value,
+      })
+  }
 
   function sendDeckLoaded() {
       var cueIdxs = findCueIdxs()

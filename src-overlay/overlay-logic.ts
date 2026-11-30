@@ -88,9 +88,10 @@ export function keyLabel(track: Track): string {
 /**
  * Whether the deck card shows the SYNC OFF badge. Sync normally stays
  * engaged during a set, so only the disengaged state needs a warning.
+ * An empty deck has nothing to drift out of time, so it never warns.
  */
 export function isSyncOffShown(deck: Deck): boolean {
-  return !deck.isSynced;
+  return deck.track !== null && !deck.isSynced;
 }
 
 /** BPM and key summary line for a track, e.g. "128.0 BPM | 7d / 8A". */
