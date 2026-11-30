@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. Versioning follows [SemVer](https://semver.org/); versions below 1.0.0 are unstable initial development.
 
+## [0.13.3] (2026-11-30)
+
+### Fixed
+
+- Hid the SYNC OFF badge on decks with no track loaded.
+- The QML mod now re-sends play, sync, key lock, and loop state for
+  empty decks every 10 seconds. A server started after a sync toggle
+  now learns the real state. Re-run `traktor-mod\install.ps1` to apply
+  the change.
+
 ## [0.13.2] (2026-11-24)
 
 ### Added
