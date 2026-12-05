@@ -19,6 +19,10 @@ All notable changes to this project are documented here. Versioning follows [Sem
 
 ### Fixed
 
+- `install.ps1` refused every install with "the mod validator did not
+  run" after a passing validation. It reset `$LASTEXITCODE` at script
+  scope, which hid the global value that `node` sets. It now resets and
+  reads `$global:LASTEXITCODE`.
 - The server no longer crashes with a stack trace when Windows denies
   its port (`EACCES`). It now explains the reserved port range cause
   and the recovery steps, then exits.

@@ -67,9 +67,11 @@ if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
 # the validator's findings behind a NativeCommandError.
 $previousPreference = $ErrorActionPreference
 $ErrorActionPreference = 'Continue'
-$LASTEXITCODE = $null
+# Native commands set the global LASTEXITCODE. A plain assignment here
+# would create a script-scoped copy that hides it and always reads null.
+$global:LASTEXITCODE = $null
 $verdict = (& node $checker $modDir 2>&1 | Out-String).Trim()
-$checkerExit = $LASTEXITCODE
+$checkerExit = $global:LASTEXITCODE
 $ErrorActionPreference = $previousPreference
 
 if ($verdict) { Write-Host $verdict }
