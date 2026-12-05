@@ -131,7 +131,7 @@ $stopServer = {
 }
 Register-EngineEvent -SourceIdentifier ([System.Management.Automation.PsEngineEvent]::Exiting) -Action $stopServer | Out-Null
 
-Start-Process 'http://127.0.0.1:8080/overlay'
+Start-Process 'http://127.0.0.1:7380/overlay'
 
 Write-Host ''
 Write-Host 'Overlay server running. Closing this window stops it.'

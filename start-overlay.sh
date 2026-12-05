@@ -31,9 +31,9 @@ cleanup() {
 trap cleanup EXIT INT TERM HUP
 
 if command -v open >/dev/null 2>&1; then
-  open "http://127.0.0.1:8080/overlay"
+  open "http://127.0.0.1:7380/overlay"
 elif command -v xdg-open >/dev/null 2>&1; then
-  xdg-open "http://127.0.0.1:8080/overlay"
+  xdg-open "http://127.0.0.1:7380/overlay"
 fi
 
 echo ""

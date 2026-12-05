@@ -24,8 +24,8 @@ function hostnameOf(host: string): string {
  * the origin genuinely is the attacker's own name.
  *
  * The Host header still carries that name, so checking it closes the hole.
- * The QML mod posts to http://localhost:8080 and OBS loads
- * http://127.0.0.1:8080/overlay, so both keep working unchanged.
+ * The QML mod posts to http://localhost:7380 and OBS loads
+ * http://127.0.0.1:7380/overlay, so both keep working unchanged.
  */
 export function isLoopbackHost(host: string | undefined): boolean {
   if (!host) return false;
