@@ -13,8 +13,15 @@ describe('formatListenError', () => {
     expect(msg).toContain('already');
   });
 
+  it('explains EACCES with the port, the reserved-range cause, and a recovery hint', () => {
+    const msg = formatListenError({ code: 'EACCES' }, 8080);
+    expect(msg).toContain('8080');
+    expect(msg).toContain('excludedportrange');
+    expect(msg).toContain('TRACK_ID_PORT');
+  });
+
   it('returns null for other errors so they propagate', () => {
-    expect(formatListenError({ code: 'EACCES' }, 8080)).toBeNull();
+    expect(formatListenError({ code: 'EPERM' }, 8080)).toBeNull();
     expect(formatListenError(new Error('boom'), 8080)).toBeNull();
   });
 });
