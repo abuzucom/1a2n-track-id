@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Versioning follows [SemVer](https://semver.org/); versions below 1.0.0 are unstable initial development.
 
+## [0.13.4] (2026-12-04)
+
+### Fixed
+
+- The server no longer crashes with a stack trace when Windows denies
+  its port (`EACCES`). It now explains the reserved port range cause
+  and the recovery steps, then exits.
+- `start-overlay.cmd` now keeps its window open and shows the exit code
+  when the launcher or the server fails. A failed start previously
+  closed the window before the error was readable.
+
 ## [0.13.3] (2026-11-30)
 
 ### Fixed

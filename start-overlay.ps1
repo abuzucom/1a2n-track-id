@@ -113,6 +113,8 @@ function New-KillOnCloseJob {
 
 # Launch node directly (skip npm's extra cmd/node hops).
 $server = Start-Process node -ArgumentList 'dist\main.js' -PassThru -NoNewWindow
+# ExitCode stays empty unless the handle is opened while the process runs.
+$null = $server.Handle
 
 $job = New-KillOnCloseJob
 if ($job -ne [IntPtr]::Zero) {
@@ -140,3 +142,6 @@ try {
 } finally {
     & $stopServer
 }
+
+# start-overlay.cmd pauses on a nonzero code so a crash stays readable.
+exit $server.ExitCode
