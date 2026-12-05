@@ -2,7 +2,20 @@
 
 All notable changes to this project are documented here. Versioning follows [SemVer](https://semver.org/); versions below 1.0.0 are unstable initial development.
 
-## [0.13.4] (2026-12-04)
+## [0.14.0] (2026-12-04)
+
+### Changed
+
+- Moved the default port from 8080 to 7380 and the dev port from 8090
+  to 7390. Windows Hyper-V, WSL, Docker, and WinNAT reserve port blocks
+  such as 8042-8141, and a reserved port fails with `EACCES`.
+- After updating:
+  - Re-run `traktor-mod\install.ps1`. The QML mod now posts to
+    `http://localhost:7380`.
+  - Change the OBS browser source URL to
+    `http://127.0.0.1:7380/overlay`.
+  - Set `TRACK_ID_PORT=8080` to keep the old port where Windows allows
+    it.
 
 ### Fixed
 

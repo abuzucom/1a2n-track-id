@@ -12,7 +12,7 @@ Local only; nothing leaves `127.0.0.1`.
 
 ### 1. Install the Traktor QML mod (one time)
 
-The mod (adapted from [traktor-api-client](https://github.com/ErikMinekus/traktor-api-client), MIT) makes Traktor push deck state to `http://localhost:8080`.
+The mod (adapted from [traktor-api-client](https://github.com/ErikMinekus/traktor-api-client), MIT) makes Traktor push deck state to `http://localhost:7380`.
 
 1. Close Traktor.
 2. Run the installer for your OS:
@@ -52,7 +52,7 @@ Closing that window (the X button, Ctrl+C, or an ordinary process kill) stops th
 ### 3. Add the overlay to OBS
 
 1. Sources > **+** > **Browser**.
-2. URL: `http://127.0.0.1:8080/overlay`. Width/height: your canvas size (e.g. 1920x1080).
+2. URL: `http://127.0.0.1:7380/overlay`. Width/height: your canvas size (e.g. 1920x1080).
 3. The page background is transparent; position/crop as you like.
 
 Views, if you want separate OBS sources per element:
@@ -74,7 +74,7 @@ WebSocket connections from non-local web origins are rejected, and client-facing
 
 `trackKey` is an identifier, not an anonymizer: it is an unsalted hash of a file path, so it can confirm a guessed path offline. See [docs/state-api.md](docs/state-api.md). Every response carries `Cross-Origin-Resource-Policy: same-origin`, so other web pages cannot embed cover art to probe for a track.
 
-The ingest routes have no authentication. Loopback is shared by every process and every user account on the machine. Any of them can post deck data that appears on stream, and any of them can take port 8080 before the server starts. Treat the streaming machine as single-user. Cover art is never read from UNC or device paths (`\\host\share`, `\\?\`, `//host`), because opening one sends Windows credentials to that host. A mapped network drive looks like a local path and is not covered.
+The ingest routes have no authentication. Loopback is shared by every process and every user account on the machine. Any of them can post deck data that appears on stream, and any of them can take port 7380 before the server starts. Treat the streaming machine as single-user. Cover art is never read from UNC or device paths (`\\host\share`, `\\?\`, `//host`), because opening one sends Windows credentials to that host. A mapped network drive looks like a local path and is not covered.
 
 ## Repository policy and checks
 
@@ -119,7 +119,7 @@ The QML mod posts deck state to these routes; nothing outside `127.0.0.1` can re
 ## Development
 
 ```
-npm run dev        # dev server on port 8090 with reload (auto-exit disabled)
+npm run dev        # dev server on port 7390 with reload (auto-exit disabled)
 npm run simulate   # fake deck data against the dev server, no Traktor needed
 npm test           # vitest
 npm run test:watch # vitest in watch mode
@@ -128,9 +128,11 @@ npm run typecheck  # tsc, covers src/, src-overlay/, and scripts/
 npm run build      # production build (tsc + esbuild)
 ```
 
-Development runs on port 8090 (`http://127.0.0.1:8090/overlay`); the production launcher owns 8080. This keeps stale dev servers and simulated data away from the live overlay.
+Development runs on port 7390 (`http://127.0.0.1:7390/overlay`); the production launcher owns 7380. This keeps stale dev servers and simulated data away from the live overlay.
 
-Config via env vars: `TRACK_ID_PORT` (default 8080), `TRACK_ID_EXIT_GRACE_MS` (default 60000).
+Config via env vars: `TRACK_ID_PORT` (default 7380), `TRACK_ID_EXIT_GRACE_MS` (default 60000).
+
+The defaults avoid the Windows reserved port block 8042-8141. Hyper-V, WSL, Docker, and WinNAT reserve port blocks at boot, and a reserved port fails with `EACCES`. List the reserved blocks with `netsh interface ipv4 show excludedportrange protocol=tcp`.
 
 ## License
 

@@ -24,7 +24,7 @@ what still distinguishes the two. A consumer running on the same machine
 and addressing the server as `127.0.0.1` or `localhost` needs no change.
 
 ```
-GET http://127.0.0.1:8080/state
+GET http://127.0.0.1:7380/state
 ```
 
 ## WebSocket `/ws`
