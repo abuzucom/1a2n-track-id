@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Versioning follows [SemVer](https://semver.org/); versions below 1.0.0 are unstable initial development.
 
+## [0.14.2] (2026-12-31)
+
+### Security
+
+- Updated the transitive dependency `semver` from 7.8.5 to 7.8.6. The
+  update fixes the moderate denial-of-service advisory
+  GHSA-rfgr-cjwv-66j6.
+
 ## [0.14.1] (2026-12-31)
 
 ### Security
