@@ -1,6 +1,6 @@
 {
   "name": "1a2n-track-id",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "private": true,
   "description": "Local Traktor Pro 4 deck/track overlay server for OBS (Twitch DJ streams)",
   "type": "module",
@@ -19,7 +19,7 @@
     "@fontsource/libre-franklin": "5.2.8",
     "fastify": "5.12.8",
     "music-metadata": "11.16.0",
-    "ws": "8.21.1"
+    "ws": "8.23.4"
   },
   "devDependencies": {
     "@types/node": "22.20.1",
