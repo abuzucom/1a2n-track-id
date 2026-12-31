@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. Versioning follows [SemVer](https://semver.org/); versions below 1.0.0 are unstable initial development.
 
+## [0.14.1] (2026-12-31)
+
+### Security
+
+- Updated `ws` from 8.21.1 to 8.23.4. The update fixes five high
+  severity denial-of-service advisories: GHSA-37g9-w4hg-h9qr,
+  GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w, and
+  GHSA-25qv-j4h4-x525.
+
 ## [0.14.0] (2026-12-04)
 
 ### Changed
