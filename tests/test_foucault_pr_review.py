@@ -12,7 +12,7 @@ PROVIDER_CONFIG = REPOSITORY_ROOT / "ci" / "model_providers.json"
 class FoucaultReviewWiringTest(unittest.TestCase):
     """Keep model review on trusted default-branch workflow code."""
 
-    def test_caller_uses_the_pinned_reusable_workflow(self):
+    def test_caller_uses_pinned_reusable_workflow(self):
         workflow = CALLER_WORKFLOW.read_text(encoding="utf-8")
 
         self.assertIn("workflow_run", workflow)
@@ -25,7 +25,7 @@ class FoucaultReviewWiringTest(unittest.TestCase):
         self.assertIn("MODEL_API_KEY: ${{ secrets.OLLAMA_API_KEY }}", workflow)
         self.assertIn("fork-review-skipped", workflow)
 
-    def test_provider_profile_stays_pinned_to_the_reviewed_ollama_model(self):
+    def test_provider_profile_pins_reviewed_model(self):
         provider_config = PROVIDER_CONFIG.read_text(encoding="utf-8")
 
         self.assertIn('"active_provider": "ollama"', provider_config)

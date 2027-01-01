@@ -1,3 +1,6 @@
-# Per-repo orientation
+# Project orientation
 
-Replace this file with verified project facts. Keep source-repository facts out.
+Repository: `abuzucom/1a2n-track-id`.
+Policy source: `abuzucom/agents` at `122dbc7` (v2.92.0).
+
+Read `docs/repository-guide.md` for commands, protected paths, and architecture.

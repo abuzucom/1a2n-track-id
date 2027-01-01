@@ -1,224 +1,93 @@
-# PR security review architecture
+# Pull request security review
 
-## Purpose
+This repository calls the `abuzucom/agents-personas` foucault security
+review. The `docs/` and `reviewers/foucault/` directories of agents-personas
+own the architecture and the trust boundary. This document records only the
+local wiring.
 
-The PR reviewer applies `AUDIT.md` to one pull request. The reviewer returns a
-report with a machine-readable verdict. The workflow fails on `BLOCK` or
-`NEEDS-HUMAN` by default.
+## What runs
 
-## Event flow
+`.github/workflows/security-review-pr.yml` triggers on completion of the
+`Immutable Compliance` workflow, resolves the pull request from the workflow
+run head, and calls the agents-personas `foucault-security-review.yml`
+wrapper. The wrapper loads the engine, the foucault prompt, and the model
+adapter from the pinned revision. It builds the review case without the
+provider key, sends each envelope to the configured provider, posts a fenced
+report, and publishes a `foucault / security` check run.
 
-1. GitHub starts `immutable-conflict-check.yml` for the pull request event.
-2. GitHub starts `security-review-pr.yml` after that workflow completes.
-3. The trusted workflow-run caller resolves the pull request from `head_sha`.
-   Every completed run starts a fresh review. A prior check run never stands
-   in for a review. Any workflow with `checks: write` can create a check run
-   under the same name.
-4. The caller checks whether the head repository matches the base repository.
-5. A same-repository pull request calls `security-review.yml`.
-6. The reusable review job allows one active model review per pull request.
-   A newer head cancels an obsolete in-progress review.
-7. A fork pull request runs the fork skip job. The skip job receives no secret.
-8. The reusable workflow checks out the base commit.
-9. The workflow fetches the head object without checking it out.
-10. One diff and one review envelope are created.
-11. `ci/run_model_command.py` validates the adapter command without a shell.
-12. `ci/call_model.py` sends one request to the active provider.
-13. The workflow validates the report and posts a fenced comment. The comment
-    identifies its base commit, head commit, and workflow run.
-14. The final verdict controls the check result.
-15. The workflow publishes a `security-review` check run on the pull request
-    head.
+`.github/workflows/quality-review-pr.yml` calls the
+`euler-quality-review.yml` wrapper at the same revision after
+`Convention Sync Check` and `Immutable Compliance` both pass. It publishes a
+`euler / quality` check run.
 
-## Trust boundary
+The same caller runs the `freeman-tests-review.yml` wrapper on every pull
+request after the same two workflows pass. It publishes a `freeman / tests`
+check run. A BLOCK verdict fails the check.
 
-Fork pull requests receive a skip result and no provider secret.
+The Freeman verdict comes from a model that reads the pull request diff,
+title, and body. A pull request author controls that text. The wrapper holds
+`checks: write` and `pull-requests: write`. The resolve job skips Freeman when
+a completed `freeman / tests` check on the head carries a `VERDICT:` title,
+comes from the GitHub Actions app, and belongs to a `workflow_run` execution
+of `quality-review-pr.yml`. The job compares the check name itself. A fork
+pull request gets a skipped check and no provider key.
 
-The workflow-run caller runs with default-branch code. Pull request files
-remain review data. The workflow never executes a pull request file. The
-workflow does not place title, body, filename, or diff content in shell syntax.
+Both callers pin the reusable workflow and `personas_ref` to agents-personas
+commit `e66cbfd223eecf1172cb9bcefe9e4f8038acb631`, version 1.19.1. Keeping one
+revision for both means the policy and its runner never diverge. Change the
+pin only on purpose. Record the change in `CHANGELOG.md`.
 
-The workflow-run event supplies the head revision. The trusted GitHub API
-resolves one matching pull request and supplies its number and revisions. The
-API request uses the base repository and validated head revision. The
-workflow passes the resolved metadata into the reusable workflow.
+After each tagged agents-personas release, run
+`python scripts/advance_personas_pin.py <version> <commit>`. Resolve the
+commit from the release tag first. The script rewrites every `uses:` pin,
+`personas_ref`, version comment, wiring test constant, this page, and the
+caller digest in `.compliance-tree-exemptions.json`. It changes no file when
+the pin sites disagree. Open a draft pull request with the result. The
+manifest change needs an immutable-compliance merge after review.
 
-The review envelope keeps `TRUSTED_HOOK_CONTEXT` separate from
-`REVIEW_TARGET`. Trusted context cannot support a finding. Findings require a
-location in the review target. Missing or ambiguous provenance requires
-`NEEDS-HUMAN`.
+This repository vendors no adapter or response validator. The engine
+supplies both from the pinned revision.
 
-The provider receives the system policy and the review envelope. The provider
-does not receive the GitHub token, the provider configuration file, or other
-repository secrets.
+Both callers set `fail_on_block: true`. This setting makes a `BLOCK`
+verdict fail the check. A `NEEDS-HUMAN` verdict warns and concludes neutral.
 
-## Adoption in another repository
+A pull request from a fork receives a skipped check from the engine and no
+provider secret.
 
-An adopter repository calls `security-review.yml` as a reusable workflow. The
-workflow never executes pull request content. Pin every reference to a full
-commit SHA.
+Each caller skips a head with a GitHub Actions check run that already
+carries a `VERDICT:` title. A run that ends before a verdict carries another
+title. The next event for that head then retries the review.
 
-### What the adopter supplies
+The `workflow_run` trigger keeps the caller on default branch code. The
+review does not appear on a pull request's own checks list until GitHub
+finishes the upstream run for that head and the caller starts. Find the
+`security-review-pr` run under the default branch in the Actions tab.
+`workflow_run` runs do not appear on the pull request branch.
 
-- A caller workflow in the adopter repository.
-- The `ci/` adapter directory at the adopter's base revision. The reusable
-  workflow runs `ci/build_pr_case.py`, `ci/run_model_command.py`, and
-  `ci/call_model.py` from the caller's checkout. Copy the directory from the
-  pinned foucault commit. Keep `ci/model_providers.json` with it.
-- A provider API key as a repository secret, such as `OLLAMA_API_KEY`.
-- An `adopters/<repo>.md` record per `adopters/README.md`.
+A `v*` tag push starts no foucault or euler review. Every tagged commit
+passed both reviews on its way to `main`.
 
-Only `AUDIT.md` comes from foucault at runtime. The workflow checks it out
-into `.foucault` at `audit_ref`.
+## Required repository secret
 
-### Caller workflow
+The review stays idle until an active human adds the provider API key as a
+repository secret. No agent sets it, and no agent commits it.
 
-Mirror `security-review-pr.yml`. It resolves the pull request after a trusted
-workflow completes, then calls the reusable workflow:
+The active profile in the pinned `engine/model_providers.json` selects the
+provider. The callers
+map `secrets.OLLAMA_API_KEY` to the reusable workflow's `MODEL_API_KEY`.
 
-```yaml
-jobs:
-  security-review:
-    uses: abuzucom/foucault/.github/workflows/security-review.yml@<full-commit-sha>
-    with:
-      audit_ref: "<the same full-commit-sha>"
-      model_call_command: "python3 ci/call_model.py"
-      pr_comment: true
-      fail_on_block: true
-      pr_number: ${{ needs.resolve-pr.outputs.pr_number }}
-      base_sha: ${{ needs.resolve-pr.outputs.base_sha }}
-      head_sha: ${{ needs.resolve-pr.outputs.head_sha }}
-      head_repo_url: ${{ needs.resolve-pr.outputs.head_repo_url }}
-      head_repo_full_name: ${{ needs.resolve-pr.outputs.head_repo_full_name }}
-    secrets:
-      MODEL_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
-```
+Add it under Settings, Secrets and variables, Actions, as `OLLAMA_API_KEY`.
 
-The `workflow_run` trigger keeps the caller on default-branch code. A pull
-request cannot edit the reviewer. Copy `security-review-pr.yml` and change
-nothing else.
+Until the secret exists, the `foucault / security` and `euler / quality`
+checks fail. That failure reflects the absent secret. It reports no
+finding against the diff.
 
-A direct `pull_request` trigger also works. The reusable workflow resolves
-`context.payload.pull_request` itself. One trade-off applies. A pull request
-can edit the caller file in the same repository. Prefer the `workflow_run`
-pattern, or require review for workflow changes in branch protection.
+To use another provider, change the secret name in each caller's `secrets`
+block and pass a `model_call_command` adapter that the agents-personas
+documentation describes.
 
-### Pins and secrets
+## Required checks
 
-- Pin `uses:` and `audit_ref` to the same full commit SHA. Never a tag or
-  branch. Record the release version in a comment beside the pin.
-- Map only the provider secret. Never use inherited secrets. The job sends an
-  untrusted diff to a provider. Inherited secrets hand every repository secret
-  to that path.
-- Fork pull requests receive no secrets from GitHub. The fork skip needs no
-  adopter action when the caller mirrors `security-review-pr.yml`.
-
-### Verify the wiring
-
-Open a documentation-only pull request in the adopter repository. The review
-posts an `APPROVE` comment on the pull request. A missing comment after a few
-minutes means the run failed. Find the `security-review-pr` run under the
-default branch in the Actions tab. `workflow_run` runs do not appear on the
-pull request branch.
-
-## Provider configuration
-
-`ci/model_providers.json` contains the active provider and its reviewed
-endpoint, protocol, model, and output limit. The adapter accepts only the four
-exact endpoints in the endpoint allowlist. Endpoint aliases and arbitrary URLs do
-not pass validation.
-
-The active profile uses Ollama and `kimi-k2.7-code`. The caller maps the
-provider-specific repository secret to `MODEL_API_KEY`:
-
-```yaml
-secrets:
-  MODEL_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
-```
-
-Switching providers requires a reviewed configuration change and a trusted
-secret mapping change. One provider runs per review. Provider matrices remain
-disabled by default.
-
-## Request formats
-
-The adapter uses standard-library HTTP requests. The system policy and review
-envelope become JSON values. The adapter never constructs JSON through string
-concatenation.
-
-Supported protocols:
-
-- Ollama uses `/api/chat` with Bearer authentication.
-- OpenAI-compatible providers use `/v1/chat/completions` with Bearer
-  authentication.
-- Anthropic uses `/v1/messages` with its native API-key header.
-- Google uses `generateContent` with the `x-goog-api-key` header.
-
-Each request disables streaming. Each request uses a bounded output size and
-temperature zero. The adapter prints only the response text. It excludes
-provider reasoning fields from the workflow report when the API separates
-those fields.
-
-## Injection controls
-
-- Review content enters JSON fields only.
-- Provider endpoints come from exact reviewed values.
-- Provider model names remain JSON values. Gemini model names receive URL
-  encoding after profile validation.
-- Subprocess calls use argument arrays and `shell=False`.
-- Shell metacharacters and interpreter payloads fail validation.
-- Git revision values require full hexadecimal commit identifiers.
-- Repository URLs require HTTPS and the GitHub host.
-- Provider response text remains data. The workflow never executes it.
-
-## Performance controls
-
-The workflow creates one diff and one provider request per event. It does not
-call a provider once per file or once per finding. The adapter reads each file
-once. It uses dictionary dispatch and set-based endpoint checks.
-
-Response validation compiles patterns once. It scans for the final verdict in
-one pass. It parses the JSON companion once. Input and output limits prevent
-unbounded memory use. The adapter retries a transient request at most once.
-
-The workflow does not silently sample an oversized review. It fails closed and
-requires human review when the configured capacity is exceeded.
-
-## Failure behavior
-
-The following conditions fail the job:
-
-- missing API key;
-- unknown provider or endpoint;
-- invalid provider response;
-- provider timeout or exhausted retry;
-- missing or malformed `VERDICT` line after one retry;
-- missing or mismatched `VERDICT_JSON` block;
-- `BLOCK` verdict;
-- `NEEDS-HUMAN` verdict when `fail_on_block` is true.
-
-The workflow never converts a provider failure into `APPROVE`.
-
-## Local testing
-
-Set `AUDIT_PROMPT_FILE`, `CASE_TEXT_FILE`, and `MODEL_API_KEY` from a secret
-manager or process environment. Do not write the key to a file in the
-repository.
-
-Run one adapter request:
-
-```console
-python3 ci/call_model.py
-```
-
-Run the live corpus:
-
-```console
-python3 eval/run_eval.py --model-call ci.call_model:call_model
-```
-
-Run the structure-only corpus when no key is available:
-
-```console
-python3 eval/run_eval.py
-```
+Branch protection that required the `security-review` or `quality-review`
+check needs the `foucault / security` and `euler / quality` names. Repository
+files cannot change branch protection.

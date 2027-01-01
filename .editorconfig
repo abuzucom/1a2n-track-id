@@ -14,8 +14,8 @@ trim_trailing_whitespace = false
 [*.py]
 indent_size = 4
 
-[*.{ts,js,mjs,json,html,css,yml,yaml}]
-indent_size = 2
-
 [Makefile]
 indent_style = tab
+
+[*.{ts,js,mjs,json,html,css,yml,yaml}]
+indent_size = 2
