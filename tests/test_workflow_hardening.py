@@ -23,10 +23,11 @@ class SecurityReviewSkipTest(unittest.TestCase):
     def setUp(self):
         self.text = SECURITY_REVIEW.read_text(encoding="utf-8")
 
-    def test_no_check_lookup_gates_review(self):
-        self.assertNotIn("listForRef", self.text)
-        self.assertNotIn("already_reviewed", self.text)
-        self.assertNotIn("alreadyReviewed", self.text)
+    def test_only_own_runs_skip_review(self):
+        """A check counts only when a default branch run of this caller made it."""
+        self.assertIn('const callerPath = ".github/workflows/security-review-pr.yml"', self.text)
+        self.assertIn('run.event === "workflow_run" && run.path === callerPath', self.text)
+        self.assertIn("const alreadyReviewed = callerVerdicts.includes(true)", self.text)
 
 
 class ThirdPartyActionTest(unittest.TestCase):

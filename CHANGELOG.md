@@ -19,6 +19,10 @@ All notable changes to this project are documented here. Versioning follows [Sem
   and havel reviews run on a label.
 - Skip `integrations/pi/` in Vitest. `sync-check.yml` runs that test under
   `node --test`.
+- Use a placeholder user name in sample paths. The local path gate rejects
+  other names.
+- Drop the AgentLint step from `sync-check.yml` again.
+- Update the review wiring tests for the `abuzucom/agents-personas` callers.
 
 ## [0.14.2] (2026-12-31)
 

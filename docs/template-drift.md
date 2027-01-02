@@ -29,6 +29,7 @@ its copies, `scripts/`, `hooks/`, `skills/`, `tests/`, `broker/`,
   the prose files of this repository.
 - `.gitattributes`, `.claudeignore`, `.editorconfig`, and `.gitignore` hold
   the local entries after the template entries.
+- `sync-check.yml` drops the AgentLint step of the template.
 - `hook-coverage-baseline.json` is the template file. The tool refuses to
   write a baseline as root.
 - The review callers pin `abuzucom/agents-personas` v1.19.1 at
