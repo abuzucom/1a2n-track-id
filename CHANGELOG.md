@@ -4,6 +4,11 @@ All notable changes to this project are documented here. Versioning follows [Sem
 
 ## [0.15.0] (2027-01-01)
 
+### Added
+
+- Added a Roadmap section to the README. It links the task index in the
+  GitHub issues.
+
 ### Changed
 
 - Adopt `abuzucom/agents` v2.92.0. The set covers the policy, its copies,

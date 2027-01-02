@@ -134,6 +134,11 @@ Config via env vars: `TRACK_ID_PORT` (default 7380), `TRACK_ID_EXIT_GRACE_MS` (d
 
 The defaults avoid the Windows reserved port block 8042-8141. Hyper-V, WSL, Docker, and WinNAT reserve port blocks at boot, and a reserved port fails with `EACCES`. List the reserved blocks with `netsh interface ipv4 show excludedportrange protocol=tcp`.
 
+## Roadmap
+
+The roadmap lives in GitHub issues. The [task index](https://github.com/abuzucom/1a2n-track-id/issues/67) shows
+which tasks can start now.
+
 ## License
 
 The BSD 3-Clause License covers this project. Copyright (c) 2026, ABUZUCOM LLC. See [LICENSE](LICENSE).
