@@ -83,7 +83,7 @@ describe('ingest routes', () => {
     await app.inject({
       method: 'POST',
       url: '/deckLoaded/A',
-      payload: { title: 'Secret', filePath: 'C:\\Users\\jonathan\\Music\\secret.mp3' },
+      payload: { title: 'Secret', filePath: 'C:\\Users\\user\\Music\\secret.mp3' },
     });
     const body = (await app.inject({ method: 'GET', url: '/state' })).body;
     expect(body).toContain('Secret');

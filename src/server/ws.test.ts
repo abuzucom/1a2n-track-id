@@ -74,7 +74,7 @@ describe('WebSocket hub', () => {
   });
 
   it('never exposes filePath in client snapshots', async () => {
-    store.deckLoaded('A', { title: 'Secret', filePath: 'C:\\Users\\jonathan\\Music\\secret.mp3' });
+    store.deckLoaded('A', { title: 'Secret', filePath: 'C:\\Users\\user\\Music\\secret.mp3' });
     const ws = new WebSocket(url);
     const raw = JSON.stringify(await nextMessage(ws));
     expect(raw).toContain('Secret');

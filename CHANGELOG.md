@@ -2,25 +2,37 @@
 
 All notable changes to this project are documented here. Versioning follows [SemVer](https://semver.org/); versions below 1.0.0 are unstable initial development.
 
-## [0.14.3] (2027-01-01)
+## [0.15.0] (2027-01-01)
 
 ### Added
 
 - Added a Roadmap section to the README. It links the task index in the
   GitHub issues.
 
+### Changed
+
+- Adopt `abuzucom/agents` v2.92.0. The set covers the policy, its copies,
+  the hooks, the checkers, the skills, the policy tests, and five workflows.
+  `docs/template-drift.md` lists the local differences.
+- Review pull requests with `abuzucom/agents-personas` v1.19.1. The foucault,
+  euler, and freeman reviews run on every pull request. The adorno, generay,
+  and havel reviews run on a label.
+- Skip `integrations/pi/` in Vitest. `sync-check.yml` runs that test under
+  `node --test`.
+- Use a placeholder user name in sample paths. The local path gate rejects
+  other names.
+- Drop the AgentLint step from `sync-check.yml` again.
+- Update the review wiring tests for the `abuzucom/agents-personas` callers.
+
 ## [0.14.2] (2026-12-31)
+
+Merged versions: 0.14.1.
 
 ### Security
 
 - Updated the transitive dependency `semver` from 7.8.5 to 7.8.6. The
   update fixes the moderate denial-of-service advisory
   GHSA-rfgr-cjwv-66j6.
-
-## [0.14.1] (2026-12-31)
-
-### Security
-
 - Updated `ws` from 8.21.1 to 8.23.4. The update fixes five high
   severity denial-of-service advisories: GHSA-37g9-w4hg-h9qr,
   GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w, and
@@ -62,6 +74,8 @@ All notable changes to this project are documented here. Versioning follows [Sem
 
 ## [0.13.2] (2026-11-24)
 
+Merged versions: 0.13.1, 0.13.0.
+
 ### Added
 
 - Licensed the project under the BSD 3-Clause License. Copyright
@@ -72,8 +86,9 @@ All notable changes to this project are documented here. Versioning follows [Sem
   now sits beside `D2.qml` and covers the whole installed folder.
 - Set the `license` field in `package.json` to `BSD-3-Clause`.
 - Added a License section to the README.
-
-## [0.13.1] (2026-11-24)
+- Added a pulsing SYNC OFF badge to deck cards. The badge appears only
+  when a deck reports sync disengaged. It takes the header position of
+  the KEY LOCK badge that 0.7.4 removed.
 
 ### Security
 
@@ -92,14 +107,6 @@ All notable changes to this project are documented here. Versioning follows [Sem
 
 - Approved the pinned `esbuild@0.28.1` install script in `allowScripts`.
   npm 11 skips unapproved install scripts.
-
-## [0.13.0] (2026-11-24)
-
-### Added
-
-- Added a pulsing SYNC OFF badge to deck cards. The badge appears only
-  when a deck reports sync disengaged. It takes the header position of
-  the KEY LOCK badge that 0.7.4 removed.
 
 ### Fixed
 
@@ -139,44 +146,13 @@ All notable changes to this project are documented here. Versioning follows [Sem
 
 ## [0.12.2] (2026-09-28)
 
+Merged versions: 0.12.1, 0.12.0.
+
 ### Fixed
 
 - Aligned the agent prose gate with this repository's sync-check prose files.
 
-## [0.12.1] (2026-09-28)
-
-### Fixed
-
 - Extended the bounded traced-test limit for resource-heavy immutable scanning.
-
-## [0.12.0] (2026-09-28)
-
-### Added
-
-- Added the pinned Foucault 3.3.10 pull request security reviewer. The
-  default-branch caller runs after immutable compliance, skips draft and fork
-  pull requests, maps only `OLLAMA_API_KEY`, and blocks unsafe or ambiguous
-  verdicts.
-- Added the Foucault provider adapter, response validator, review workflow,
-  review architecture documentation, and focused workflow wiring test.
-
-- Adopted upstream agent-policy enforcement for Git identity, cloud and
-  infrastructure access, trusted GitHub operations, external repository
-  references, and complete gate coverage.
-- Added policy checkers, trusted Git helpers, gate hooks, parity tests, and
-  compliance documentation from the approved upstream adoption.
-- Added tailored `CONTRIBUTING.md`, `SECURITY.md`, and `plan/HANDOFF.md`.
-
-### Changed
-
-- Updated agent-policy documentation and synchronized instruction copies.
-- Documented the repository-specific exclusion of the upstream container rule.
-- Added Makefile and pre-commit wiring for the adopted policy checks.
-- Added Codex, Gemini, and Antigravity lifecycle hook configurations.
-- Tightened GitHub target matching and sanitized gate decision messages.
-- Updated Antigravity policy reinjection to use native schemas for each event.
-
-### Fixed
 
 - The mod validator never ran on Windows. Its entry-point guard compared
   `import.meta.url` against a `file://` template built from `process.argv[1]`,
@@ -208,6 +184,20 @@ All notable changes to this project are documented here. Versioning follows [Sem
 - README described the now-playing display as showing "cover at".
 
 ### Added
+
+- Added the pinned Foucault 3.3.10 pull request security reviewer. The
+  default-branch caller runs after immutable compliance, skips draft and fork
+  pull requests, maps only `OLLAMA_API_KEY`, and blocks unsafe or ambiguous
+  verdicts.
+- Added the Foucault provider adapter, response validator, review workflow,
+  review architecture documentation, and focused workflow wiring test.
+
+- Adopted upstream agent-policy enforcement for Git identity, cloud and
+  infrastructure access, trusted GitHub operations, external repository
+  references, and complete gate coverage.
+- Added policy checkers, trusted Git helpers, gate hooks, parity tests, and
+  compliance documentation from the approved upstream adoption.
+- Added tailored `CONTRIBUTING.md`, `SECURITY.md`, and `plan/HANDOFF.md`.
 
 - `scripts/check-qml-mod.mjs` is now a structural lexer rather than a
   block-comment scan. It reports unterminated comments, strings, template
@@ -246,6 +236,13 @@ All notable changes to this project are documented here. Versioning follows [Sem
   `persist-credentials: false`, per the new Rule 11.
 
 ### Changed
+
+- Updated agent-policy documentation and synchronized instruction copies.
+- Documented the repository-specific exclusion of the upstream container rule.
+- Added Makefile and pre-commit wiring for the adopted policy checks.
+- Added Codex, Gemini, and Antigravity lifecycle hook configurations.
+- Tightened GitHub target matching and sanitized gate decision messages.
+- Updated Antigravity policy reinjection to use native schemas for each event.
 
 - Both installers now route every failure through one handler that prints a
   banner, states the cause, and waits for a keypress, so no failure scrolls past
@@ -287,25 +284,22 @@ All notable changes to this project are documented here. Versioning follows [Sem
 
 ## [0.10.0] (2026-07-26)
 
+Merged versions: 0.9.0.
+
 ### Added
 
 - `track.trackKey` and `HistoryEntrySnapshot.trackKey`: a stable opaque id for a local track, the first 16 hex characters of the SHA-256 of its absolute path. Lets an external consumer join a playing deck to its own library index without this server emitting a file path, which would leak the username. Empty for streamed tracks, which carry `streamingId` instead, so between the two every track has exactly one identifier.
 - History entries now carry `genre`, `keyText`, `musicalKey`, `trackLength`, `tempo`, `streamingId`, and `trackKey`, matching what `TrackSnapshot` already exposed. A consumer can reason about what was played using the same joins it uses for what is playing. Previously history offered only `resultingKey`, which is not dependably Camelot-formatted, so the reliable key was available for the current track but not for the set.
 - History entries now carry `deck` and `loadId`. With several decks layered, two entries seconds apart may be a layer or a swap, and there was previously no way to tell.
+- `mixer.channels[].onAirLevel`: the channel fader attenuated by crossfader position, so consumers can tell how much each deck actually contributes to the mix. The existing `level` is a pre-fader meter and reflects track loudness rather than mix contribution, so with several decks layered it cannot distinguish a deck riding at unity from one parked low. The QML mod has always computed and posted this value; the store simply discarded it.
+- `track.musicalKey`: Traktor's analyzed key as a 0-23 integer, the same encoding as `<MUSICAL_KEY VALUE="n"/>` in `collection.nml`, so external consumers can join a playing deck to a library entry without parsing key strings.
+- `track.streamingId`: an opaque id for a track played from a streaming source (e.g. `beatport://tracks/N`), empty for local files. Exactly one of `streamingId` and `filePath` identifies any given track.
 
 ### Changed
 
 - `CoverArtResolver.idFor` now delegates to the new `trackKeyFor`, so the art-cache id and the join key have one definition rather than two identical implementations that could drift.
 
 History files written before this release load unchanged: fields they predate default to `''` or `null` rather than making the entry unloadable, so `--resume` still works across the upgrade. An unrecognized `deck` value in a file is rejected rather than trusted.
-
-## [0.9.0] (2026-07-26)
-
-### Added
-
-- `mixer.channels[].onAirLevel`: the channel fader attenuated by crossfader position, so consumers can tell how much each deck actually contributes to the mix. The existing `level` is a pre-fader meter and reflects track loudness rather than mix contribution, so with several decks layered it cannot distinguish a deck riding at unity from one parked low. The QML mod has always computed and posted this value; the store simply discarded it.
-- `track.musicalKey`: Traktor's analyzed key as a 0-23 integer, the same encoding as `<MUSICAL_KEY VALUE="n"/>` in `collection.nml`, so external consumers can join a playing deck to a library entry without parsing key strings.
-- `track.streamingId`: an opaque id for a track played from a streaming source (e.g. `beatport://tracks/N`), empty for local files. Exactly one of `streamingId` and `filePath` identifies any given track.
 
 ### Fixed
 
@@ -323,11 +317,11 @@ History files written before this release load unchanged: fields they predate de
 
 ## [0.7.6] (2026-07-23)
 
+Merged versions: 0.7.5.
+
 ### Fixed
 
 - Cover-art extraction no longer parses arbitrarily large files or stalls on a slow parse: files over 50 MiB are skipped and any parse taking longer than 5s is abandoned, both treated the same as "no cover art" instead of tying up the resolver.
-
-## [0.7.5] (2026-07-23)
 
 ### Changed
 
@@ -347,99 +341,59 @@ History files written before this release load unchanged: fields they predate de
 
 ## [0.7.2] (2026-07-19)
 
+Merged versions: 0.7.1, 0.7.0, 0.6.0, 0.5.0.
+
 ### Fixed
 
 - Camelot key never appeared in stats or the compatible-key highlight: Traktor's `track.key.resulting.precise` CSI property is not reliably Camelot-formatted, so `resultingKey` was frequently unparseable. Camelot is now derived from Open Key notation (which is reliable) whenever Open Key is recognized, falling back to `resultingKey` only when it isn't.
 - Open Key and Camelot lookups now tolerate case and surrounding whitespace from the CSI payload instead of requiring an exact match, so a value like "1D" or " 1m " no longer silently fails to resolve a musical/Camelot key.
-
-## [0.7.1] (2026-07-19)
-
-### Fixed
-
 - EQ meters lagged while a knob was actively turning: the QML mod debounced EQ changes (waited for 250ms of quiet before sending), so the overlay only updated after you stopped turning the knob. Now polls at 100ms like the mixer frame, matching the level of live-ness the previous EQ rendering fix assumed but the QML side didn't actually provide.
 - Track position ("0:33 / 12:47") polled once a second, visibly stepping instead of tracking playback. Now polls at the same 100ms rate as the mixer/EQ frames.
-
-### Changed
-
-- Hero (now-playing) stats (BPM/key) moved below the artist name instead of sitting to the right of the title, giving the title more horizontal room before it needs to marquee-scroll.
-
-## [0.7.0] (2026-07-19)
-
-### Added
-
-- Standard musical key (e.g. "F#m", "Cmaj") shown alongside Open Key and Camelot notation, e.g. "7d / F#maj / 2B".
-- Deck cards show elapsed/total track position ("0:33 / 12:47") below the artist.
-
-### Fixed
-
 - Deck cards no longer tear down and rebuild their whole body (art/title/artist/EQ) on every mixer update (up to 10 Hz); this was causing visible lag between turning an EQ knob and the overlay reflecting it. Art/title/artist/EQ are now persistent nodes updated in place, and the marquee's layout measurement only re-runs when the track actually changes.
 - BPM drops the decimal for a whole-number result (e.g. a synced deck landing on 140) instead of always showing one decimal place.
-
-### Changed
-
-- Track history now reads "Title (Mix); Artist" instead of "Artist; Title", matching the deck-card title format.
-
-## [0.6.0] (2026-07-19)
-
-### Added
-
-- Open Key notation alongside the Camelot key on hero and deck stats (e.g. "7d / 8A"). Traktor's `content.legacy_key` was already captured server-side but never rendered.
-- Marquee-scroll for titles/artists that overflow their box: scrolls to reveal the rest, holds, and resets, instead of ellipsis-truncating. Pure CSS animation, no `<marquee>`.
-
-### Changed
-
-- Now-playing badges always read "ON AIR" and pulse; dropped the ON AIR (master) vs MIXING (other live decks) distinction, which didn't match a typical streaming workflow where anything shown is audible.
-- EQ display moved out of the crowded deck-card header to sit beside the title/artist text, enlarged, and labeled H/M/L per band.
-
-## [0.5.0] (2026-07-19)
-
-### Added
-
-- CI now runs typecheck, lint, test, and build on every push and PR (previously only a doc-sync/style check ran). New `npm run typecheck` script covers `src/`, `src-overlay/`, and `scripts/`.
-
-### Fixed
-
 - `ApiMixer.qml` had no keep-alive: unlike the deck/channel/master-clock emitters, an idle mixer never re-sent its state, so a server restarted mid-session never learned current EQ/level/crossfader values. It now force-resends every 10 s like the others.
 - The QML mod could report an empty deck as "loaded": `is_loaded`/`is_loaded_signal` also fire on the initial property binding and on eject, not just on a real load, so a deck with nothing in it sent blank title/artist. The overlay then showed "Unknown title / Unknown artist" instead of "no track loaded". The mod now only reports an actual load.
 - The static-file route's error handling and the WebSocket client-error/send paths silently discarded real errors. Failures are now logged; external behavior (status codes, payload shapes) is unchanged.
 
 ### Changed
 
+- Hero (now-playing) stats (BPM/key) moved below the artist name instead of sitting to the right of the title, giving the title more horizontal room before it needs to marquee-scroll.
+- Track history now reads "Title (Mix); Artist" instead of "Artist; Title", matching the deck-card title format.
+- Now-playing badges always read "ON AIR" and pulse; dropped the ON AIR (master) vs MIXING (other live decks) distinction, which didn't match a typical streaming workflow where anything shown is audible.
+- EQ display moved out of the crowded deck-card header to sit beside the title/artist text, enlarged, and labeled H/M/L per band.
 - Overlay: pure rendering logic (master-deck selection, stats text, theme resolution, shared types) extracted into a new, unit-tested `overlay-logic.ts`. `localStorage` access is now guarded, falling back to the default theme instead of throwing when storage is unavailable (e.g. browser privacy modes); a missing overlay-root element now fails with a clear error instead of crashing deep in DOM code.
 - `src/state/store.ts` and `src/state/history-file.ts` now share one `src/state/coerce.ts` module for value coercion instead of two near-duplicate implementations.
 - The build script emits a source map for the overlay bundle and reports a clear error naming the missing file if a font source can't be copied, instead of a raw filesystem stack trace.
 
+### Added
+
+- Standard musical key (e.g. "F#m", "Cmaj") shown alongside Open Key and Camelot notation, e.g. "7d / F#maj / 2B".
+- Deck cards show elapsed/total track position ("0:33 / 12:47") below the artist.
+- Open Key notation alongside the Camelot key on hero and deck stats (e.g. "7d / 8A"). Traktor's `content.legacy_key` was already captured server-side but never rendered.
+- Marquee-scroll for titles/artists that overflow their box: scrolls to reveal the rest, holds, and resets, instead of ellipsis-truncating. Pure CSS animation, no `<marquee>`.
+- CI now runs typecheck, lint, test, and build on every push and PR (previously only a doc-sync/style check ran). New `npm run typecheck` script covers `src/`, `src-overlay/`, and `scripts/`.
+
 ## [0.4.6] (2026-07-18)
+
+Merged versions: 0.4.5, 0.4.4, 0.4.3, 0.4.1.
 
 ### Fixed
 
 - Overlay WebSocket handler no longer lets a malformed frame silently stall live updates: JSON.parse failures are caught, logged, and dropped. The catch wraps only the parse step, not rendering, so a genuine rendering bug still surfaces on its own instead of being mislabeled as a parse failure.
-
-## [0.4.5] (2026-07-18)
+- `start-overlay.cmd` left an orphaned node.exe process running after the launcher window closed. npm's launch chain nests four processes deep (cmd -> node(npm) -> cmd -> node(server)), and Windows does not reliably propagate a window close that far. The launcher is now a PowerShell script (`start-overlay.ps1`, invoked by the unchanged `start-overlay.cmd` entry point) that starts node directly, two hops instead of four, and binds the server's lifetime to the window through three independent mechanisms: a try/finally around the wait (Ctrl+C, `exit`, normal completion), a PowerShell.Exiting engine event, and a Windows Job Object with kill-on-close for forceful kills.
 
 ### Changed
 
 - Synced AGENTS.md with abuzucom/agents (upstream commit 1f44950, PR #5): added critical rule 10, "Verify state before assuming workflow intent". Propagated to all synced tool copies via `python scripts/sync.py`.
-
-## [0.4.4] (2026-07-18)
+- Track history box is narrower (max-width 480px -> 400px), based on how it reads in the current stream layout.
 
 ### Removed
 
 - Per-deck VU meter and the crossfader/master-VU strip; not useful in practice. EQ ticks, LOOP/KEY LOCK tags, and the key-compatibility dot are unaffected.
 
-## [0.4.3] (2026-07-18)
-
-### Changed
-
-- Track history box is narrower (max-width 480px -> 400px), based on how it reads in the current stream layout.
-
-## [0.4.1] (2026-07-18)
-
-### Fixed
-
-- `start-overlay.cmd` left an orphaned node.exe process running after the launcher window closed. npm's launch chain nests four processes deep (cmd -> node(npm) -> cmd -> node(server)), and Windows does not reliably propagate a window close that far. The launcher is now a PowerShell script (`start-overlay.ps1`, invoked by the unchanged `start-overlay.cmd` entry point) that starts node directly, two hops instead of four, and binds the server's lifetime to the window through three independent mechanisms: a try/finally around the wait (Ctrl+C, `exit`, normal completion), a PowerShell.Exiting engine event, and a Windows Job Object with kill-on-close for forceful kills.
-
 ## [0.4.0] (2026-07-17)
+
+Merged versions: 0.3.0, 0.2.2, 0.2.1, 0.2.0.
 
 ### Added
 
@@ -450,23 +404,19 @@ History files written before this release load unchanged: fields they predate de
 
 Re-run `traktor-mod\install.ps1` to pick up the QML changes.
 
-## [0.3.0] (2026-07-17)
-
-### Added
-
 - Adopt the abuzucom/agents instruction template: AGENTS.md (canonical, orientation filled for this repo, examples in TypeScript) with synced tool copies, scripts/sync.py, sync-check CI, .claudeignore, .editorconfig, .gitattributes.
+
+- Theme system: dark (default), paper, and grey grounds from the brand palette; on-page toggle persisted in localStorage; `?theme=` URL override including `transparent` for OBS compositing.
+- Now-playing hero renders one row per on-air deck (master first, ON AIR badge; others tagged MIXING) so blends show both tracks.
+- Deck cards and hero rows display the Traktor mix name as `Title (Mix)`.
+- End-of-track warning: playing decks pulse gently when 60 seconds or less remain.
 
 ### Changed
 
 - .gitattributes normalizes line endings: LF in repository blobs, platform-native in working trees.
-
-## [0.2.2] (2026-07-17)
-
-### Changed
-
 - Now-playing is a fixed 2x2 grid mirroring the deck layout (A B over C D). Slots keep their space when a deck is off air; content fades in place. The master deck shows ON AIR, other live decks show MIXING.
-
-## [0.2.1] (2026-07-17)
+- Deck grid is a fixed 2x2 (A B over C D) at every window width.
+- Simulator sends realistic tempo multipliers, mix names, and elapsed-time ticks.
 
 ### Fixed
 
@@ -474,25 +424,8 @@ Re-run `traktor-mod\install.ps1` to pick up the QML changes.
 - Starting while port 8080 is taken now prints a clear message and exits instead of crashing with a stack dump.
 - Development (`npm run dev`, `npm run simulate`) moved to port 8090 so dev servers can never collide with or leak data into the production overlay on 8080.
 - QML mod re-sends loaded deck state every 10 s, so a server started after tracks were loaded still shows them; the server treats identical re-sends as refreshes (no history duplicates). Re-run `traktor-mod\install.ps1` to pick this up.
-
-## [0.2.0] (2026-07-17)
-
-### Added
-
-- Theme system: dark (default), paper, and grey grounds from the brand palette; on-page toggle persisted in localStorage; `?theme=` URL override including `transparent` for OBS compositing.
-- Now-playing hero renders one row per on-air deck (master first, ON AIR badge; others tagged MIXING) so blends show both tracks.
-- Deck cards and hero rows display the Traktor mix name as `Title (Mix)`.
-- End-of-track warning: playing decks pulse gently when 60 seconds or less remain.
-
-### Fixed
-
 - Live BPM: deck stats now compute `base_bpm * tempo_for_display` instead of showing the raw tempo multiplier.
 - History starts empty on launch; `--resume` reloads today's session file.
-
-### Changed
-
-- Deck grid is a fixed 2x2 (A B over C D) at every window width.
-- Simulator sends realistic tempo multipliers, mix names, and elapsed-time ticks.
 
 ## [0.1.0] (2026-07-16)
 

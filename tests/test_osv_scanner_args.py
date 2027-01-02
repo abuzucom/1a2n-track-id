@@ -23,13 +23,13 @@ class OsvScannerArgsTest(unittest.TestCase):
         """Return one job's scan arguments as a token list."""
         return self.jobs[job_name]["with"]["scan-args"].split()
 
-    def test_no_job_passes_a_removed_flag(self):
+    def test_no_job_passes_removed_flag(self):
         for job_name in SCAN_JOBS:
             with self.subTest(job=job_name):
                 for flag in REMOVED_FLAGS:
                     self.assertNotIn(flag, self._scan_args(job_name))
 
-    def test_jobs_still_scan_the_repository_recursively(self):
+    def test_jobs_scan_repository_recursively(self):
         for job_name in SCAN_JOBS:
             with self.subTest(job=job_name):
                 self.assertEqual(self._scan_args(job_name), ["-r", "./"])

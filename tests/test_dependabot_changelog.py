@@ -21,11 +21,11 @@ def load_module():
 class DependabotChangelogTest(unittest.TestCase):
     """Keep the companion workflow limited to the trusted bot account."""
 
-    def test_patch_version_increments_only_patch_component(self):
+    def test_patch_version_increments_patch_only(self):
         module = load_module()
         self.assertEqual(module._next_version("## [2.0.43] (2026-09-17)\n"), (2, 0, 44))
 
-    def test_entry_contains_original_pull_request_number(self):
+    def test_entry_contains_pull_request_number(self):
         module = load_module()
         entry = module._insert_entry(
             "# Changelog\n\n## [2.0.43] (2026-09-17)\n",
@@ -35,18 +35,18 @@ class DependabotChangelogTest(unittest.TestCase):
         self.assertIn("## [2.0.44]", entry)
         self.assertIn("pull request #80", entry)
 
-    def test_workflow_requires_successful_pull_request_run(self):
+    def test_workflow_requires_successful_pull_run(self):
         text = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("github.event.workflow_run.event == 'pull_request'", text)
         self.assertIn("github.event.workflow_run.conclusion == 'success'", text)
         self.assertIn("github.event.pull_request.user.id", SYNC_WORKFLOW.read_text(encoding="utf-8"))
 
-    def test_dependabot_identity_is_immutable_numeric_id(self):
+    def test_dependabot_identity_is_numeric_id(self):
         module = load_module()
         self.assertEqual(module.DEPENDABOT_ID, 49699333)
         self.assertNotIn("pull_request.user.login", WORKFLOW.read_text(encoding="utf-8"))
 
-    def test_non_dependabot_pull_request_has_no_companion(self):
+    def test_non_dependabot_has_no_companion(self):
         module = load_module()
         module._api_json = lambda _path: [{"number": 81, "user": {"id": 7}, "state": "open"}]
         self.assertIsNone(module._find_dependabot_pr("abuzucom/agents", "a" * 40))
@@ -56,7 +56,7 @@ class DependabotChangelogTest(unittest.TestCase):
         module._api_json = lambda _path: []
         self.assertIsNone(module._find_dependabot_pr("abuzucom/agents", "a" * 40))
 
-    def test_multiple_non_dependabot_pulls_returns_none(self):
+    def test_multiple_non_dependabot_returns_none(self):
         module = load_module()
         module._api_json = lambda _path: [
             {"number": 81, "user": {"id": 7}, "state": "open"},
@@ -64,7 +64,7 @@ class DependabotChangelogTest(unittest.TestCase):
         ]
         self.assertIsNone(module._find_dependabot_pr("abuzucom/agents", "a" * 40))
 
-    def test_closed_dependabot_pull_request_returns_none(self):
+    def test_closed_dependabot_pull_returns_none(self):
         module = load_module()
         module._api_json = lambda _path: [
             {"number": 80, "user": {"id": module.DEPENDABOT_ID}, "state": "closed"}
@@ -95,7 +95,7 @@ class DependabotChangelogTest(unittest.TestCase):
         )
         self.assertEqual(module._find_dependabot_pr("abuzucom/agents", "a" * 40), expected)
 
-    def test_create_companion_switches_branch_before_writing(self):
+    def test_companion_switches_branch_before_writing(self):
         import tempfile
         module = load_module()
         with tempfile.TemporaryDirectory() as tmp:

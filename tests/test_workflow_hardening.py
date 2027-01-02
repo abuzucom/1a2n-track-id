@@ -23,16 +23,17 @@ class SecurityReviewSkipTest(unittest.TestCase):
     def setUp(self):
         self.text = SECURITY_REVIEW.read_text(encoding="utf-8")
 
-    def test_no_check_run_lookup_decides_whether_to_review(self):
-        self.assertNotIn("listForRef", self.text)
-        self.assertNotIn("already_reviewed", self.text)
-        self.assertNotIn("alreadyReviewed", self.text)
+    def test_only_own_runs_skip_review(self):
+        """A check counts only when a default branch run of this caller made it."""
+        self.assertIn('const callerPath = ".github/workflows/security-review-pr.yml"', self.text)
+        self.assertIn('run.event === "workflow_run" && run.path === callerPath', self.text)
+        self.assertIn("const alreadyReviewed = callerVerdicts.includes(true)", self.text)
 
 
 class ThirdPartyActionTest(unittest.TestCase):
     """The unvetted AgentLint action stays out of CI."""
 
-    def test_agentlint_is_absent_from_every_workflow(self):
+    def test_agentlint_absent_from_every_workflow(self):
         for workflow in sorted(WORKFLOWS.glob("*.yml")):
             with self.subTest(workflow=workflow.name):
                 text = workflow.read_text(encoding="utf-8")
@@ -42,7 +43,7 @@ class ThirdPartyActionTest(unittest.TestCase):
 class CheckoutPinLabelTest(unittest.TestCase):
     """A version comment beside a checkout pin names that pin's release."""
 
-    def test_checkout_pin_comments_match_their_release(self):
+    def test_checkout_pin_comments_match_release(self):
         for workflow in sorted(WORKFLOWS.glob("*.yml")):
             text = workflow.read_text(encoding="utf-8")
             for sha, label in PIN_COMMENT.findall(text):
